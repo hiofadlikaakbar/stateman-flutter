@@ -31,6 +31,14 @@ class _MyHomePageState extends State<MyHomePage> {
           ],
         ),
       ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          setState(() {
+            _counterModel.increment();
+          });
+        },
+        child: const Icon(Icons.add),
+      ),
     );
   }
 }
