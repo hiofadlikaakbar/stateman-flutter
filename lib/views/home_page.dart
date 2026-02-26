@@ -33,11 +33,25 @@ class _MyHomePageState extends State<MyHomePage> {
               ],
             ),
           ),
-          floatingActionButton: FloatingActionButton(
-            onPressed: () {
-              counterModel.increment();
-            },
-            child: const Icon(Icons.add),
+          floatingActionButton: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              FloatingActionButton(
+                heroTag: "decrement",
+                onPressed: () {
+                  context.read<CounterModel>().decrement();
+                },
+                child: const Icon(Icons.remove),
+              ),
+              const SizedBox(width: 10),
+              FloatingActionButton(
+                heroTag: "increment",
+                onPressed: () {
+                  context.read<CounterModel>().increment();
+                },
+                child: const Icon(Icons.add),
+              ),
+            ],
           ),
         );
       },
